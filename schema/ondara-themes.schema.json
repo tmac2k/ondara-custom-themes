@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ondara-themes.schema.json",
+  "title": "Ondara theme manifest",
+  "description": "Lists the custom Ondara themes in this repository and the Omarchy themes to install with them.",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "const": 1,
+      "description": "Manifest format version."
+    },
+    "name": {
+      "type": "string",
+      "description": "A label for this collection."
+    },
+    "themes": {
+      "type": "array",
+      "description": "Custom Ondara themes stored in this repository.",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name. Defaults to the folder name in title case."
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^themes/[a-z0-9][a-z0-9-]*$",
+            "description": "Folder holding colors.toml, plus optional light.mode and backgrounds/."
+          }
+        }
+      }
+    },
+    "omarchy": {
+      "type": "array",
+      "description": "Omarchy themes hosted in other GitHub repositories.",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name. Defaults to one derived from the repository name."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?$",
+            "description": "The repository URL, without /tree/... (put a subfolder in path)."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Branch, tag or commit. Defaults to the repository's default branch."
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder inside the repository that holds the theme, for repositories with several themes."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "./schema/ondara-themes.schema.json",
+  "version": 1,
+  "name": "My Ondara themes",
+  "themes": [],
+  "omarchy": [
+    {
+      "name": "Robzee84",
+      "url": "https://github.com/robzolkos/omarchy-robzee84-theme"
+    },
+    {
+      "name": "Osaka Jade",
+      "url": "https://github.com/Justikun/omarchy-osaka-jade-theme"
+    },
+    {
+      "name": "Synthwave Dark",
+      "url": "https://github.com/bjarneo/100-themes",
+      "ref": "main",
+      "path": "synthwave/dark"
+    }
+  ]
+}
